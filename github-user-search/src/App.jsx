@@ -66,43 +66,49 @@ const searchUser = async () => {
       {error && <h2 style={{ color: "red" }}>{error}</h2>}
 
       {user && (
-        <div className="card">
-          <img src={user.avatar_url} alt={user.login} />
+  <div className="card">
+    <img src={user.avatar_url} alt={user.login} />
 
-          <h2>{user.name}</h2>
+    <h2>{user.name || "No Name"}</h2>
 
-          <p>@{user.login}</p>
+    <p>@{user.login}</p>
 
-          <p>{user.bio}</p>
+    <p>{user.bio || "No bio available."}</p>
 
-          <div className="info">
-            <div>
-              <h3>Followers</h3>
-              <span>{user.followers}</span>
-            </div>
+    <div className="info">
+      <div>
+        <h3>Followers</h3>
+        <span>{user.followers}</span>
+      </div>
 
-            <div>
-              <h3>Following</h3>
-              <span>{user.following}</span>
-            </div>
+      <div>
+        <h3>Following</h3>
+        <span>{user.following}</span>
+      </div>
 
-            <div>
-              <h3>Repos</h3>
-              <span>{user.public_repos}</span>
-            </div>
-          </div>
+      <div>
+        <h3>Repos</h3>
+        <span>{user.public_repos}</span>
+      </div>
+    </div>
 
-          <br />
+    <div style={{ marginTop: "20px" }}>
+      <p>📍 {user.location || "Not Available"}</p>
+      <p>🏢 {user.company || "Not Available"}</p>
+      <p>📅 Joined: {new Date(user.created_at).toLocaleDateString()}</p>
+    </div>
 
-          <a
-            href={user.html_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View GitHub Profile
-          </a>
-        </div>
-      )}
+    <br />
+
+    <a
+      href={user.html_url}
+      target="_blank"
+      rel="noreferrer"
+    >
+      🔗 View GitHub Profile
+    </a>
+  </div>
+)}
     </div>
   );
 }
