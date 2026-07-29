@@ -1,0 +1,160 @@
+.user-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideIn 0.4s ease both;
+  transition: box-shadow var(--transition-slow);
+  margin-top: var(--space-xl);
+}
+
+.user-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Profile Header --- */
+.user-card-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.user-card-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  object-fit: cover;
+  flex-shrink: 0;
+  transition: border-color var(--transition-base);
+}
+
+.user-card:hover .user-card-avatar {
+  border-color: var(--color-accent);
+}
+
+.user-card-identity {
+  min-width: 0;
+  text-align: left;
+}
+
+.user-card-name {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-card-login {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.user-card-bio {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-top: var(--space-sm);
+  overflow-wrap: break-word;
+}
+
+/* --- Stats --- */
+.user-card-stats {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+/* --- Meta Info --- */
+.user-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.user-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.user-card-meta-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+/* --- Profile Link --- */
+.user-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: 10px 20px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.user-card-link:hover {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+}
+
+.user-card-link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .user-card {
+    padding: var(--space-lg);
+  }
+
+  .user-card-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .user-card-identity {
+    text-align: center;
+  }
+
+  .user-card-name {
+    white-space: normal;
+    font-size: var(--text-xl);
+  }
+
+  .user-card-avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .user-card-stats {
+    flex-direction: column;
+  }
+
+  .user-card-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

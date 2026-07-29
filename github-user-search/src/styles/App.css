@@ -1,0 +1,32 @@
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-footer {
+  text-align: center;
+  padding: var(--space-xl) 0 var(--space-md);
+  margin-top: auto;
+}
+
+.app-footer-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+}
+
+.app-footer-link {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.app-footer-link:hover {
+  color: var(--color-accent);
+}

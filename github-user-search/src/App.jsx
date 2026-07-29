@@ -1,114 +1,73 @@
-import { useState, useEffect } from "react";
-import "./App.css";
-import axios from "axios";
+import { useCallback } from 'react';
+import { useGitHubUser } from './hooks/useGitHubUser';
+import Header from './components/Header';
+import SearchBar from './components/SearchBar';
+import UserCard from './components/UserCard';
+import UserCardSkeleton from './components/UserCardSkeleton';
+import EmptyState from './components/EmptyState';
+import ErrorState from './components/ErrorState';
+import './styles/App.css';
 
 function App() {
-  const [username, setUsername] = useState("");
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const { user, loading, error, search, debouncedSearch, clearResults } =
+    useGitHubUser();
 
-  useEffect(() => {
-  if (!username.trim()) {
-    setUser(null);
-    setError("");
-    return;
-  }
+  const handleSearch = useCallback(
+    (username) => {
+      search(username);
+    },
+    [search]
+  );
 
-  const timer = setTimeout(() => {
-    searchUser();
-  }, 700);
+  const handleInputChange = useCallback(
+    (value) => {
+      if (!value.trim()) {
+        clearResults();
+      } else {
+        debouncedSearch(value);
+      }
+    },
+    [clearResults, debouncedSearch]
+  );
 
-  return () => clearTimeout(timer);
-}, [username]);
+  const handleRetry = useCallback(() => {
+    // Re-trigger last search via the input value isn't available here,
+    // so we simply clear the error and let the user search again
+    clearResults();
+  }, [clearResults]);
 
-const searchUser = async () => {
-  if (!username.trim()) return;
+  const showEmptyState = !user && !loading && !error;
 
-  setLoading(true);
-  setError("");
-
-  try {
-    const res = await axios.get(
-      `https://api.github.com/users/${username}`
-    );
-
-    setUser(res.data);
-  } catch {
-    setUser(null);
-    setError("User not found!");
-  } finally {
-    setLoading(false);
-  }
-};
   return (
-    <div className="container">
-      <h1>GitHub User Search</h1>
+    <div className="app">
+      <Header />
 
-      <div className="search-box">
-        <input
-          type="text"
-          placeholder="Enter GitHub Username..."
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          onKeyDown={(e) => {
-  if (e.key === "Enter") {
-    searchUser();
-  }
-}}
+      <div className="app-content">
+        <SearchBar
+          onSearch={handleSearch}
+          onInputChange={handleInputChange}
+          loading={loading}
         />
 
-        <button onClick={searchUser}>Search</button>
+        {loading && <UserCardSkeleton />}
+        {error && <ErrorState error={error} onRetry={handleRetry} />}
+        {user && !loading && <UserCard user={user} />}
+        {showEmptyState && <EmptyState />}
       </div>
 
-      {loading && <h2>Loading...</h2>}
-
-      {error && <h2 style={{ color: "red" }}>{error}</h2>}
-
-      {user && (
-  <div className="card">
-    <img src={user.avatar_url} alt={user.login} />
-
-    <h2>{user.name || "No Name"}</h2>
-
-    <p>@{user.login}</p>
-
-    <p>{user.bio || "No bio available."}</p>
-
-    <div className="info">
-      <div>
-        <h3>Followers</h3>
-        <span>{user.followers}</span>
-      </div>
-
-      <div>
-        <h3>Following</h3>
-        <span>{user.following}</span>
-      </div>
-
-      <div>
-        <h3>Repos</h3>
-        <span>{user.public_repos}</span>
-      </div>
-    </div>
-
-    <div style={{ marginTop: "20px" }}>
-      <p>📍 {user.location || "Not Available"}</p>
-      <p>🏢 {user.company || "Not Available"}</p>
-      <p>📅 Joined: {new Date(user.created_at).toLocaleDateString()}</p>
-    </div>
-
-    <br />
-
-    <a
-      href={user.html_url}
-      target="_blank"
-      rel="noreferrer"
-    >
-      🔗 View GitHub Profile
-    </a>
-  </div>
-)}
+      <footer className="app-footer">
+        <p className="app-footer-text">
+          Powered by the{' '}
+          <a
+            className="app-footer-link"
+            href="https://docs.github.com/en/rest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub API
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }
